@@ -1,0 +1,12 @@
+services:
+  broker:
+    build: .
+    image: network-lab-java:local
+    ports:
+      - "127.0.0.1:9092:9092"
+
+  producer:
+    image: network-lab-java:local
+    profiles: ["tools"]
+    entrypoint: ["java", "-cp", "out", "Producer"]
+    command: ["broker", "9093"]
